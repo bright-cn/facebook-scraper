@@ -2,7 +2,7 @@
 
 使用 Python 将 Facebook 帖子、评论、短视频、Marketplace、活动和 Meta 广告资料库抓取为 JSON。无需登录 Facebook，无需 Graph API。基于 [Bright Data Facebook 爬虫工具 API](https://www.bright.cn/products/web-scraper/facebook?utm_source=github&utm_medium=referral&utm_content=facebook-scraper) 构建。新账户每月可获得 5,000 点免费额度。
 
-[![实时检查](https://github.com/bright-cn/facebook-scraper/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/facebook-scraper/actions/workflows/live.yml) [![最后验证](https://img.shields.io/badge/last%20verified-9%20Nov%202026-brightgreen)](https://github.com/bright-cn/facebook-scraper/actions/workflows/live.yml) <!-- verified: rewritten by the daily run -->
+[![实时检查](https://github.com/bright-cn/facebook-scraper/actions/workflows/live.yml/badge.svg)](https://github.com/bright-cn/facebook-scraper/actions/workflows/live.yml) [![最后验证](https://img.shields.io/badge/last%20verified-30%20Nov%202026-brightgreen)](https://github.com/bright-cn/facebook-scraper/actions/workflows/live.yml) <!-- verified: rewritten by the weekly run -->
 
 [快速入门](#如何使用-python-抓取-facebook-帖子) · [无需登录](#无需登录或-graph-api-即可抓取-facebook) · [CLI](#批量获取-facebook-主页帖子的-cli) · [端点](#抓取-facebook-帖子评论marketplace活动和广告) · [数据](#facebook-帖子数据字段json) · [错误](#facebook-抓取工具错误) · [MCP 和 Claude Code](#facebook-mcp-服务器和-claude-code-技能) · [免费额度](#这个-facebook-抓取工具免费吗) · [文档](https://docs.brightdata.com/products/scrapers/facebook/introduction) · [支持](#支持)
 
@@ -377,7 +377,7 @@ url  date_posted  content  likes  num_comments  num_shares  page_name  page_foll
 代码不会硬编码任何字段列表。API 返回的所有内容都会写入各行及命令生成的文件中。
 
 <!-- fields:start -->
-每天根据已发布的模式 [scrapers-full.json](https://docs.brightdata.com/scrapers-full.json) 重新生成，因此不会过时。记录包含适用于它的字段以及 `timestamp` 和 `input`；示例文件中的第一条帖子有 44 个键。
+每周根据已发布的模式文件 [scrapers-full.json](https://docs.brightdata.com/scrapers-full.json) 重新生成，因此内容不会过时。每条记录都包含适用于它的字段，以及 `timestamp` 和 `input`；示例文件中的第一篇帖子包含 44 个键。
 
 <details>
 <summary>全部 52 个主页帖子字段，<code>gd_lkaxegm826bjpoo9m5</code></summary>
@@ -440,11 +440,11 @@ url  date_posted  content  likes  num_comments  num_shares  page_name  page_foll
 </details>
 
 <details>
-<summary>全部 44 个群组帖子字段，<code>gd_lz11l67o2cb3r0lkj3</code></summary>
+<summary>全部 45 个群组帖子字段，<code>gd_lz11l67o2cb3r0lkj3</code></summary>
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `url` | url |  |
+| `url` | url | URL |
 | `post_id` | text | 每条 Facebook 帖子的唯一标识符 |
 | `user_url` | url | 每条 Facebook 帖子的唯一标识符 |
 | `user_username_raw` | text | 发布内容的用户的用户名 |
@@ -465,7 +465,7 @@ url  date_posted  content  likes  num_comments  num_shares  page_name  page_foll
 | `group_created_at` | date | 群组创建日期 |
 | `user_is_verified` | 布尔值 | 发布帖子的 Facebook 用户的验证状态 |
 | `original_post` | 对象 | 表示帖子是原创内容还是转发内容 |
-| `attachments` | 数组 |  |
+| `attachments` | 数组 | 附件 |
 | `other_posts_url` | 数组 | 同一用户其他帖子的网页地址 |
 | `post_external_link` | url | 帖子中包含的外部链接 |
 | `post_external_title` | text | 外部链接的标题 |
@@ -484,10 +484,11 @@ url  date_posted  content  likes  num_comments  num_shares  page_name  page_foll
 | `following` | 数字 | 关注该账号的个人资料数量 |
 | `price` | 数字 | 与帖子关联的价格 |
 | `location` | text | 与帖子关联的位置 |
-| `profile_id` | text |  |
-| `publisher_image_url` | url |  |
+| `profile_id` | text | 个人资料 ID |
+| `publisher_image_url` | url | 发布者图片 URL |
 | `num_reaction_type` | 数组 | 收到的点赞类型（例如回应、点赞） |
 | `delegate_page_id` | text | delegate_page_id |
+| `group_user_name` | text | 群组用户名 |
 
 </details>
 
@@ -820,7 +821,7 @@ url  date_posted  content  likes  num_comments  num_shares  page_name  page_foll
   ...
 ```
 
-完整文件（包含一个具有所有字段的帖子）位于 [examples/sample_output.json](examples/sample_output.json)。
+包含一篇具有全部字段的帖子的完整文件位于 [examples/sample_output.json](https://github.com/bright-cn/facebook-scraper/blob/main/examples/sample_output.json)。
 
 </details>
 
@@ -871,11 +872,11 @@ CLI 通过数据集 ID 运行抓取工具，包括所有 Facebook 抓取工具�
 
 ## 支持
 
-此存储库中的错误：[创建 issue](https://github.com/bright-cn/facebook-scraper/issues)，[CONTRIBUTING.md](CONTRIBUTING.md) 说明了需要提供的信息。有关 API、你的账户或额度的任何问题，请联系 [Bright Data 支持团队](https://brightdata.zendesk.com/hc/en-us/requests/new)。
+如果发现此仓库中的错误，请[提交 issue](https://github.com/bright-cn/facebook-scraper/issues)；[CONTRIBUTING.md](https://github.com/bright-cn/facebook-scraper/blob/main/CONTRIBUTING.md) 说明了需要提供哪些信息。任何与 API、你的账户或额度有关的问题，请联系 [Bright Data 支持团队](https://brightdata.zendesk.com/hc/en-us/requests/new)。
 
 ## 许可证
 
-[Apache 2.0](LICENSE)。
+[Apache 2.0](https://github.com/bright-cn/facebook-scraper/blob/main/LICENSE)。
 
 ## 适用于 Node.js 的 Facebook 抓取工具
 
